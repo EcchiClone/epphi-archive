@@ -78,9 +78,6 @@ dialog::backdrop{background:#102820a6;backdrop-filter:blur(5px)}
 #detail img{display:block;width:100%;height:auto;max-height:64vh;object-fit:contain;margin-top:14px}
 #detail p{color:#4c6458;white-space:pre-line}
 #detail .link{display:inline-flex}
-#ranking ol{padding-left:28px}
-#ranking li{padding:13px 0 13px 10px;border-bottom:1px solid var(--rule)}
-#ranking li::marker{font-weight:bold;color:var(--red)}
 #health,#stats{margin-block:20px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
 .metrics p{padding:18px;background:#f1ede1;border-radius:10px;margin:0}

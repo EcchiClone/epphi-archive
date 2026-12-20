@@ -23,7 +23,7 @@ function welcome(text) {
   $("detail").replaceChildren();
   photos = filtered = [];
   $("files").value = $("search").value = "";
-  for (const id of ["album","author","month","grid","ranking","health","stats","who","total"]) $(id).replaceChildren();
+  for (const id of ["album","author","month","grid","health","stats","who","total"]) $(id).replaceChildren();
   $("desk").hidden = $("exit").hidden = $("manage").hidden = true;
   $("welcome").hidden = false;
   $("notice").textContent = text;
@@ -168,10 +168,6 @@ function openAlbum(data, fromDisk) {
   $("title").textContent = local ? "내 백업" : "길드 앨범";
   $("who").textContent = data.name + (data.pending ? " · 동기화 중" : "") + (data.missing ? " · 누락 "+data.missing+"개" : "");
   $("manage").hidden = !data.admin;
-  document.querySelector('[data-section="ranking"]').hidden = local;
-  const list = el("ol");
-  for (const [name,level,title,tries] of data.ranks || []) list.append(el("li",name+" · +"+level+" "+title+" · "+tries+"번 도전"));
-  $("ranking").replaceChildren(el("h2","강화 순위"),list.children.length ? list : el("p","아직 도전한 사람이 없어요."));
   options("album","모든 앨범",photos.map(p=>p.album));
   options("month","모든 달",photos.map(p=>p.date.slice(0,7)));
   options("author",local?"모든 기록자":"모든 기여자",photos.map(p=>p.by));
@@ -384,23 +380,27 @@ for (const btn of $("kinds").children) btn.onclick = () => {
 $("more").onclick = more;
 $("random").onclick = () => detail(filtered[Math.floor(Math.random()*filtered.length)]);
 $("search").oninput = filter;
-async function report(current) {
+async function report(period) {
   const seq = ++reportSeq;
-  $("last").classList.toggle("active",!current);
-  $("this").classList.toggle("active",current);
+  const periods = {last:"지난달",this:"이번달",recent:"최근30일"};
+  for (const [id,label] of Object.entries(periods)) $(id).classList.toggle("active",period===label);
   const box = $("stats");
   box.textContent = "기록을 모으는 중이에요…";
   try {
     let row;
     if (local) {
-      const now = new Date(Date.now()+32400000);
+      const end = Date.now(), now = new Date(end+32400000);
       now.setUTCDate(1);
-      if (!current) now.setUTCMonth(now.getUTCMonth()-1);
-      const month = now.toISOString().slice(0,7);
-      const entries = photos.filter(p => p.date.startsWith(month));
+      if (period==="지난달") now.setUTCMonth(now.getUTCMonth()-1);
+      const month = period==="최근30일" ? "최근 30일" : now.toISOString().slice(0,7);
+      const entries = photos.filter(p => {
+        if (period!=="최근30일") return p.date.startsWith(month);
+        const stamp = Date.parse(p.date);
+        return stamp>=end-30*86400000 && stamp<end;
+      });
       row = {month,files:entries.length,people:new Set(entries.map(p=>p.by)).size,
         albums:new Set(entries.map(p=>p.album)).size};
-    } else row = await api("/api/month?period="+(current ? "이번달" : "지난달"));
+    } else row = await api("/api/month?period="+period);
     if (seq !== reportSeq) return;
     const metrics = el("div",undefined,"metrics");
     for (const [label,value] of [[local?"앨범":"메시지",row.albums ?? row.messages],
@@ -446,12 +446,13 @@ function section(id) {
     btn.classList.toggle("active",active);
     $(btn.dataset.section).hidden = !active;
   }
-  if (id === "report") report(true);
+  if (id === "report") report("이번달");
   if (id === "admin") health();
 }
 for (const btn of $("nav").children) btn.onclick = () => section(btn.dataset.section);
-$("last").onclick = () => report(false);
-$("this").onclick = () => report(true);
+$("recent").onclick = () => report("최근30일");
+$("last").onclick = () => report("지난달");
+$("this").onclick = () => report("이번달");
 $("backup").onclick = () => health("/backup");
 $("verify").onclick = () => health("/verify");
 $("refresh").onclick = () => health();
