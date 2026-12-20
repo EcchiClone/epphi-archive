@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>에삐 아카이브</title>
 <link rel="stylesheet" href="./style.css">
 <script defer src="./app.js"></script>
@@ -17,9 +17,9 @@
 <main class="wrap">
 <section id="welcome">
 <div class="intro">
-<p class="kicker"><i></i> EPPHI &nbsp;/&nbsp; PHOTO ARCHIVE</p>
+<p class="kicker"><i></i> EPPHI &nbsp;/&nbsp; MEDIA ARCHIVE</p>
 <h1>우리 길드의<br>작은 사진첩<span>.</span></h1>
-<p class="copy">함께 보낸 모험의 순간부터 오늘의 저녁까지.<br>사진을 모아 보고, 잊고 있던 하루를 다시 만나세요.</p>
+<p class="copy">함께 보낸 모험의 순간부터 오늘의 저녁까지.<br>사진과 영상을 모아 보고, 잊고 있던 하루를 다시 만나세요.</p>
 <div class="actions welcomeButtons">
 <button id="folder" class="primary"><svg width="21" height="20" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 18V4Q2 2 4 2H9L12 5H20V9M2 19L5 9H22L19 19Z"/></svg>백업 폴더 열기</button>
 <button id="login">길드 앨범 열기 <span>↗</span></button>
@@ -71,8 +71,15 @@
 <div class="bar"><h2 id="title">사진첩</h2><span id="who"></span></div>
 <nav id="nav"><button data-section="gallery" class="active">사진첩</button><button data-section="report">월간결산</button><button data-section="ranking">강화 순위</button><button data-section="admin" id="manage" hidden>관리</button></nav>
 <section id="gallery">
-<div class="filters"><select id="album" aria-label="앨범"></select><select id="month" aria-label="연월"></select><select id="author" aria-label="기여자"></select><input id="search" type="search" placeholder="앨범, 날짜, 태그 검색" aria-label="사진 검색"><button id="random" class="primary">무작위 한 장</button></div>
-<p id="total" role="status"></p><div id="grid"></div><button id="more" hidden>더 보기</button>
+<div class="filters"><select id="album" aria-label="앨범"></select><select id="month" aria-label="연월"></select><select id="author" aria-label="기여자"></select><input id="search" type="search" placeholder="앨범, 날짜, 태그 검색" aria-label="미디어 검색"><button id="random" class="primary">무작위 보기</button></div>
+<div class="selection">
+<div id="kinds" role="group" aria-label="미디어 종류">
+<button data-kind="" aria-pressed="true">전체</button>
+<button data-kind="photo" aria-pressed="false">사진</button>
+<button data-kind="gif" aria-pressed="false">GIF</button>
+<button data-kind="video" aria-pressed="false">동영상</button>
+</div>
+<p id="total" role="status"></p></div><div id="grid"></div><button id="more" hidden>더 보기</button>
 </section>
 <section id="report" hidden><div class="actions"><button id="last">지난달</button><button id="this">이번 달</button></div><div id="stats" aria-live="polite"></div></section>
 <section id="ranking" hidden></section>
