@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>에삐 아카이브</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="./index.html" aria-label="에삐 아카이브 홈">
+<svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="5" y="9" width="34" height="29" rx="8" fill="#213f38"/><path d="M9 13L10 3L21 11M24 11L34 3L36 13" stroke="#213f38" stroke-width="3" stroke-linejoin="round" fill="#213f38"/><circle cx="22" cy="24" r="9" stroke="#fff9ea" stroke-width="3"/><circle cx="19" cy="21" r="2.4" fill="#fff9ea"/><circle cx="33" cy="14" r="2.2" fill="#ffa66f"/></svg>
+<span>에삐 아카이브</span></a>
+<div class="actions"><button id="guide" class="quiet">이용 안내</button><button id="exit" hidden>나가기</button></div></header>
+<main class="wrap">
+<section id="welcome">
+<div class="intro">
+<p class="kicker"><i></i> EPPHI &nbsp;/&nbsp; PHOTO ARCHIVE</p>
+<h1>우리 길드의<br>작은 사진첩<span>.</span></h1>
+<p class="copy">함께 보낸 모험의 순간부터 오늘의 저녁까지.<br>사진을 모아 보고, 잊고 있던 하루를 다시 만나세요.</p>
+<div class="actions welcomeButtons">
+<button id="folder" class="primary"><svg width="21" height="20" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 18V4Q2 2 4 2H9L12 5H20V9M2 19L5 9H22L19 19Z"/></svg>백업 폴더 열기</button>
+<button id="login">길드 앨범 열기 <span>↗</span></button>
+</div>
+<input type="file" id="files" webkitdirectory multiple hidden>
+<p id="notice" role="status">선택한 폴더는 이 기기에서만 읽어요.</p>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 580 545" fill="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#88c4ca"/><stop offset=".58" stop-color="#ffe6b2"/><stop offset="1" stop-color="#f49b69"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#feb879"/><stop offset=".3" stop-color="#9ec5ac"/><stop offset="1" stop-color="#548e88"/></linearGradient>
+<pattern id="tape" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(35)"><rect width="10" height="10" fill="#e3c987"/><path d="M0 0V10" stroke="#fff7d9" stroke-width="5"/></pattern>
+<g id="tree"><path d="M0 0L-7 22H-4L-12 39H-6L-16 58H-2V68H2V58H16L6 39H12L4 22H7Z"/></g>
+<g id="spire"><path fill="#fff0c8" d="M0 22H20V89H0Z"/><path fill="#d08a5c" d="M0 22H7V89H0Z"/><path d="M-3 24L10 -12L23 24Z" fill="#284e51"/><path d="M10 -12V-24L25 -20L10 -17" stroke="#a05334" fill="#d85638"/><path stroke="#4d6357" stroke-width="3" d="M13 32V42M13 51V58"/></g>
+<path id="shine" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16"/>
+</defs>
+<circle cx="291" cy="278" r="227" fill="#e6eadd"/>
+<path d="M101 435C-15 360 45 196 176 116C308 34 514 67 537 223S427 511 252 501" stroke="#9eab90" stroke-dasharray="4 8" stroke-width="1.5"/>
+<g transform="translate(144 96) rotate(-12 160 180)" class="shadow"><rect width="355" height="388" rx="3" fill="#fffdf5"/><rect x="15" y="15" width="325" height="318" fill="#496e61"/><circle cx="89" cy="81" r="44" fill="#d7e0a1"/><path d="M15 166L221 50L249 199L15 310Z" fill="#93b28a"/><path d="M15 247L78 215V333H15Z" fill="#214d41"/></g>
+<g transform="translate(129 67) rotate(8 177 205)" class="shadow">
+<rect width="365" height="404" rx="4" fill="#fffef9"/>
+<svg x="15" y="15" width="335" height="331" viewBox="0 0 335 331" overflow="hidden">
+<rect width="335" height="331" fill="url(#sky)"/>
+<path d="M-20 77Q7 75 17 60Q30 38 55 62Q68 59 82 72L131 77ZM196 96L239 89Q255 66 270 79Q300 53 316 77L372 96Z" fill="#fffae5" opacity=".86"/>
+<circle cx="118" cy="127" r="45" fill="#fff5c8"/>
+<path fill="#a9b6a3" d="M0 160L58 108L109 161L147 134L190 156L269 88L335 134V213H0Z"/>
+<path fill="#799f91" d="M0 122L36 145L60 172L87 162L124 192L155 178L235 154L335 82V235H0Z"/>
+<rect y="202" width="335" height="140" fill="url(#lake)"/>
+<path d="M0 139Q61 171 106 199L138 208H0ZM335 122L311 149L249 166L193 196L144 213H335Z" fill="#467b75"/>
+<g transform="translate(236 85)"><use href="#spire" transform="translate(-25 29) scale(.8)"/><use href="#spire" transform="translate(21 23) scale(.8)"/><use href="#spire"/><path d="M-19 62H31V87H-19Z" fill="#ffe0a5"/><path d="M-25 65L-9 47H26L35 65Z" fill="#bd593f"/><path d="M-9 47L5 65H-24Z" fill="#e28558"/><path d="M-13 87V77Q-9 70 -5 77V87" fill="#365659"/></g>
+<path d="M355 139L287 154L272 166L216 167L199 177L186 198L148 216L335 221Z" fill="#305d55"/>
+<path d="M66 220H170M88 227H133M44 242H114M100 246H154M65 261H185M205 235H257M153 275H227M80 291H129" stroke="#ffedb5" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<path d="M0 215L42 239L68 281L128 305L281 248L335 246V331H0Z" fill="#447763"/>
+<g fill="#1c4944"><use href="#tree" transform="translate(7 123) scale(2.6)"/><use href="#tree" transform="translate(44 194) scale(1.5)"/><use href="#tree" transform="translate(76 230)"/><use href="#tree" transform="translate(253 206) scale(1.55)"/><use href="#tree" transform="translate(290 146) scale(2.3)"/><use href="#tree" transform="translate(331 121) scale(2.6)"/><path d="M0 241Q112 301 169 290L335 256V331H0Z"/></g>
+<g stroke="#274544" stroke-width="2.1" stroke-linecap="round"><path d="M126 58L134 62L143 55M147 70L153 72L159 67M163 40L169 43L175 38"/></g>
+<g fill="#ef9568"><circle cx="63" cy="307" r="5"/><circle cx="49" cy="298" r="3"/><circle cx="216" cy="307" r="5"/><circle cx="234" cy="299" r="4"/><circle cx="261" cy="318" r="4"/></g>
+</svg>
+<rect x="103" y="-13" width="149" height="39" fill="url(#tape)" opacity=".85" transform="rotate(-4 178 0)"/>
+<path d="M132 374H169M202 374H236" stroke="#b3ae91" stroke-width="1.2"/><path d="M185 382Q166 369 181 367L185 370Q192 363 194 371Q194 375 185 382" fill="#d56741"/>
+</g>
+<g transform="translate(95 383) rotate(-14)" fill="#e46740" class="shadow"><circle r="59" stroke="#fff9ea" stroke-width="6"/><circle r="48" stroke="#ffdbb8" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M-32 17L-9 -15L3 2L14 -9L32 17ZM-11 24H18" stroke="#fff5df" stroke-width="4" stroke-linejoin="round"/><circle cx="12" cy="-21" r="7" fill="#fff5df"/></g>
+<g fill="#df673a"><use href="#shine" transform="translate(91 98) scale(1.3)"/><use href="#shine" transform="translate(525 306)"/></g>
+<g fill="#557969"><use href="#shine" transform="translate(64 125) scale(.65)"/><use href="#shine" transform="translate(549 283) scale(.65)"/></g>
+</svg>
+</div>
+</section>
+<section id="desk" hidden>
+<div class="bar"><h2 id="title">사진첩</h2><span id="who"></span></div>
+<nav id="nav"><button data-section="gallery" class="active">사진첩</button><button data-section="report">월간결산</button><button data-section="ranking">강화 순위</button><button data-section="admin" id="manage" hidden>관리</button></nav>
+<section id="gallery">
+<div class="filters"><select id="album" aria-label="앨범"></select><select id="month" aria-label="연월"></select><select id="author" aria-label="기여자"></select><input id="search" type="search" placeholder="앨범, 날짜, 태그 검색" aria-label="사진 검색"><button id="random" class="primary">무작위 한 장</button></div>
+<p id="total" role="status"></p><div id="grid"></div><button id="more" hidden>더 보기</button>
+</section>
+<section id="report" hidden><div class="actions"><button id="last">지난달</button><button id="this">이번 달</button></div><div id="stats" aria-live="polite"></div></section>
+<section id="ranking" hidden></section>
+<section id="admin" hidden><div id="health"></div><div class="actions"><button id="backup">지금 백업</button><button id="verify">복구 검증</button><button id="refresh">새로고침</button></div><p>검증은 임시 폴더에서 복구를 시험합니다. 실제 자료는 변경하지 않습니다.</p></section>
+</section>
+</main>
+<footer class="wrap"><span>EPPHI ARCHIVE</span><span>기억하고 싶은 날들을 한 장씩.</span></footer>
+<dialog id="modal"><form method="dialog"><button id="close" aria-label="닫기" type="button">×</button></form><div id="detail"></div></dialog>
+</body></html>
