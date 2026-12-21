@@ -15,7 +15,16 @@ function revoke() {
   for (const url of urls) URL.revokeObjectURL(url);
   urls.clear();
 }
+let reviewTimer, reviewState, reviewRequest = 0;
+function clearReview() {
+  clearTimeout(reviewTimer);
+  reviewRequest++;
+  reviewState = null;
+  $("reviewDownload").hidden = $("reviewToggle").hidden = true;
+  $("reviewStatus").textContent = "";
+}
 function welcome(text) {
+  clearReview();
   generation++;
   reportSeq++;
   $("modal").close();
@@ -440,14 +449,72 @@ async function health(action = "") {
     $("backup").disabled = $("verify").disabled = !r.enabled || r.busy;
   } catch(err) { $("health").textContent = err.message; }
 }
+const currentYear = new Date(Date.now()+32400000).getUTCFullYear();
+for (let year=currentYear;year>=2015;year--) $("reviewYear").append(new Option(year+"년",year));
+async function refreshReview(action="") {
+  if (local || $("manage").hidden || $("admin").hidden) return;
+  const request = ++reviewRequest;
+  clearTimeout(reviewTimer);
+  const start = $("reviewStart"), toggle = $("reviewToggle"), download = $("reviewDownload");
+  start.disabled = toggle.disabled = download.disabled = true;
+  try {
+    const state = await api("/api/admin/recap"+action,!!action);
+    if (request!==reviewRequest) return;
+    reviewState = state;
+    const selected = state.year===Number($("reviewYear").value);
+    $("reviewStatus").textContent = state.year ?
+      state.year+"년 · "+(state.enabled ? "검토한 상세 내용이 길드 결산에 포함됩니다." : state.status) : "";
+    start.disabled = !!state.busy;
+    $("reviewYear").disabled = !!state.busy;
+    toggle.hidden = !selected || !state.ready || !state.version;
+    toggle.textContent = state.enabled ? "상세 표시 중단" : "검토한 상세 내용 표시 허용";
+    download.hidden = !selected || !state.ready;
+    toggle.disabled = download.disabled = false;
+    if (state.busy) reviewTimer = setTimeout(()=>refreshReview(),8000);
+  } catch (err) {
+    if (request!==reviewRequest) return;
+    $("reviewStatus").textContent = err.message;
+    start.disabled = $("reviewYear").disabled = false;
+    toggle.hidden = download.hidden = true;
+  }
+}
+$("reviewYear").onchange = ()=>refreshReview();
+$("reviewStart").onclick = ()=>refreshReview("/start?year="+$("reviewYear").value);
+$("reviewDownload").onclick = async()=>{
+  const seq = ++reviewRequest;
+  $("reviewDownload").disabled = $("reviewToggle").disabled = $("reviewStart").disabled = true;
+  $("reviewStatus").textContent = "검토용 파일을 만들고 있어요.";
+  try {
+    const res = await fetch("/api/admin/recap.zip",{mode:"same-origin",cache:"no-store",redirect:"error"});
+    if (!res.ok || !res.headers.get("Content-Type")?.startsWith("application/zip")) throw Error();
+    const data = await res.blob();
+    if (seq!==reviewRequest) return;
+    const a=el("a");
+    a.href=URL.createObjectURL(data);
+    a.download="epphi-review-"+reviewState.year+".zip";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    await refreshReview();
+  } catch {
+    if (seq!==reviewRequest) return;
+    $("reviewStatus").textContent="검토본을 받을 수 없어요. 로그인과 채널 권한을 확인해 주세요.";
+    $("reviewDownload").disabled=$("reviewStart").disabled=false;
+  }
+};
+$("reviewToggle").onclick = ()=>{
+  if (!reviewState?.version) return;
+  if (!reviewState.enabled && !confirm(reviewState.year+"년 검토본의 유행어, 외부 이모지, 인기글 발췌와 원문 링크를 길드 결산에 표시할까요?")) return;
+  refreshReview((reviewState.enabled?"/disable":"/enable")+"?version="+encodeURIComponent(reviewState.version));
+};
 function section(id) {
+  clearReview();
   for (const btn of $("nav").children) {
     const active = btn.dataset.section === id;
     btn.classList.toggle("active",active);
     $(btn.dataset.section).hidden = !active;
   }
   if (id === "report") report("이번달");
-  if (id === "admin") health();
+  if (id === "admin" && !$("manage").hidden) { health(); refreshReview(); }
 }
 for (const btn of $("nav").children) btn.onclick = () => section(btn.dataset.section);
 $("recent").onclick = () => report("최근30일");

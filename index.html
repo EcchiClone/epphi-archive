@@ -82,7 +82,20 @@
 <p id="total" role="status"></p></div><div id="grid"></div><button id="more" hidden>더 보기</button>
 </section>
 <section id="report" hidden><div class="actions"><button id="last">지난달</button><button id="this">이번 달</button><button id="recent">최근 30일</button></div><div id="stats" aria-live="polite"></div></section>
-<section id="admin" hidden><div id="health"></div><div class="actions"><button id="backup">지금 백업</button><button id="verify">복구 검증</button><button id="refresh">새로고침</button></div><p>검증은 임시 폴더에서 복구를 시험합니다. 실제 자료는 변경하지 않습니다.</p></section>
+<section id="admin" hidden>
+<section id="review" aria-labelledby="reviewTitle">
+<h2 id="reviewTitle">연말결산 검토</h2>
+<p>소유자 전용 ZIP에서 인기글 발췌, 유행어, 외부 이모지와 원문 링크를 확인하세요. 상세 표시를 허용하기 전에는 길드에 이 내용이 보이지 않습니다.</p>
+<div class="actions">
+<select id="reviewYear" aria-label="검토할 연도"></select>
+<button id="reviewStart">검토본 만들기</button>
+<button id="reviewDownload" hidden>검토본 ZIP 저장</button>
+<button id="reviewToggle" hidden></button>
+</div>
+<p id="reviewStatus" role="status"></p>
+<p>상세 표시를 허용하면 같은 공개 채널 범위에서 새로 요청한 길드 결산에만 적용됩니다. 집계 후 최대 6시간 동안 유지되며 재시작하면 해제됩니다. 이미 게시된 메시지는 변경되지 않습니다.</p>
+</section>
+<div id="health"></div><div class="actions"><button id="backup">지금 백업</button><button id="verify">복구 검증</button><button id="refresh">새로고침</button></div><p>검증은 임시 폴더에서 복구를 시험합니다. 실제 자료는 변경하지 않습니다.</p></section>
 </section>
 </main>
 <footer class="wrap"><span>EPPHI ARCHIVE</span><span>기억하고 싶은 날들을 한 장씩.</span></footer>
