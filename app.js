@@ -38,13 +38,13 @@ function welcome(text) {
   $("notice").textContent = text;
 }
 async function api(path, post = false) {
-  if (!server) throw Error("길드 전용 주소에서 열어 주세요.");
+  if (!server) throw Error("서버 전용 주소에서 열어 주세요.");
   const start = generation;
   const res = await fetch(path, {method: post ? "POST" : "GET", mode:"same-origin",
     headers: post ? {"X-Epphi":"1"} : {}, cache:"no-store", redirect:"error"});
   if (start !== generation) throw Error("화면이 바뀌었어요.");
   if ([401,403].includes(res.status)) {
-    welcome(res.status === 403 ? "길드 가입 상태와 열람 역할을 확인해 주세요." : "길드 앨범을 보려면 Discord로 로그인해 주세요.");
+    welcome(res.status === 403 ? "서버 가입 상태와 열람 역할을 확인해 주세요." : "서버 앨범을 보려면 Discord로 로그인해 주세요.");
     throw Error("접근 권한을 확인해 주세요.");
   }
   if (res.status === 409) throw Error("작업이 진행 중이거나 백업 설정이 필요해요.");
@@ -62,14 +62,14 @@ $("modal").onclose = () => {
   for (const video of $("detail").querySelectorAll("video")) stopVideo(video);
   $("detail").replaceChildren();
 };
-const access = "길드 Discord에서 !아카이브 를 입력한 뒤 에삐가 보내는 버튼으로 로그인하세요. 가입과 역할 확인을 마친 길드원만 볼 수 있어요.";
+const access = "Discord 서버에서 !아카이브 명령을 입력한 뒤 에삐가 보내는 버튼으로 로그인하세요. 가입과 역할 확인을 마친 멤버만 볼 수 있어요.";
 $("guide").onclick = () => dialog(el("h2","사진첩 이용 안내"),el("h3","내 백업 보기"),
   el("p","복구한 폴더에서 .jsonl 파일과 files 폴더가 함께 있는 위치 또는 그 상위 폴더를 선택하세요. 원본은 기기 안에서만 읽어요. 암호화된 저장소는 먼저 복구가 필요해요."),
   el("h3","GIF와 동영상"),el("p","GIF에 마우스를 올리거나 눌러 재생하세요. 동영상은 눌러서 열면 재생 위치와 음량을 조절할 수 있어요. 브라우저에서 지원하지 않는 형식은 원본 저장을 이용하세요."),
-  el("h3","길드 앨범 보기"),el("p",access));
+  el("h3","서버 앨범 보기"),el("p",access));
 function ticketLogin() {
   const code = el("input"), submit = el("button","앨범 열기","primary");
-  const note = el("p","길드에서 !아카이브 를 입력하고 ‘나만의 입장 코드 받기’를 눌러 주세요.");
+  const note = el("p","서버에서 !아카이브 명령을 입력하고 ‘나만의 입장 코드 받기’를 눌러 주세요.");
   code.type="password";
   code.autocomplete="one-time-code";
   code.maxLength=16;
@@ -77,7 +77,7 @@ function ticketLogin() {
   code.setAttribute("aria-label",code.placeholder);
   const actions=el("div",undefined,"actions");
   actions.append(code,submit);
-  dialog(el("h2","길드 입장 코드"),note,actions);
+  dialog(el("h2","앨범 입장 코드"),note,actions);
   code.focus();
   code.onkeydown=event=>{ if (event.key==="Enter") submit.click(); };
   submit.onclick=async()=>{
@@ -100,7 +100,7 @@ function ticketLogin() {
 $("login").onclick = () => {
   if (server && document.body.dataset.login==="ticket") ticketLogin();
   else if (server) location.assign("/login");
-  else dialog(el("h2","길드 앨범 열기"),el("p",access),
+  else dialog(el("h2","서버 앨범 열기"),el("p",access),
     el("p","여기서는 로그인 정보나 디스코드 토큰을 받지 않아요. 서버 초대도 이루어지지 않아요."));
 };
 $("exit").onclick = async () => {
@@ -174,7 +174,7 @@ function openAlbum(data, fromDisk) {
   photos = data.photos.sort((a,b)=>b.date.localeCompare(a.date));
   $("welcome").hidden = true;
   $("desk").hidden = $("exit").hidden = false;
-  $("title").textContent = local ? "내 백업" : "길드 앨범";
+  $("title").textContent = local ? "내 백업" : "서버 앨범";
   $("who").textContent = data.name + (data.pending ? " · 동기화 중" : "") + (data.missing ? " · 누락 "+data.missing+"개" : "");
   $("manage").hidden = !data.admin;
   options("album","모든 앨범",photos.map(p=>p.album));
@@ -463,7 +463,7 @@ async function refreshReview(action="") {
     reviewState = state;
     const selected = state.year===Number($("reviewYear").value);
     $("reviewStatus").textContent = state.year ?
-      state.year+"년 · "+(state.enabled ? "검토한 상세 내용이 길드 결산에 포함됩니다." : state.status) : "";
+      state.year+"년 · "+(state.enabled ? "검토한 상세 내용이 이 서버의 결산에 포함됩니다." : state.status) : "";
     start.disabled = !!state.busy;
     $("reviewYear").disabled = !!state.busy;
     toggle.hidden = !selected || !state.ready || !state.version;
@@ -503,7 +503,7 @@ $("reviewDownload").onclick = async()=>{
 };
 $("reviewToggle").onclick = ()=>{
   if (!reviewState?.version) return;
-  if (!reviewState.enabled && !confirm(reviewState.year+"년 검토본의 유행어, 외부 이모지, 인기글 발췌와 원문 링크를 길드 결산에 표시할까요?")) return;
+  if (!reviewState.enabled && !confirm(reviewState.year+"년 검토본의 유행어, 외부 이모지, 인기글 발췌와 원문 링크를 이 서버의 결산에 표시할까요?")) return;
   refreshReview((reviewState.enabled?"/disable":"/enable")+"?version="+encodeURIComponent(reviewState.version));
 };
 function section(id) {
