@@ -463,11 +463,11 @@ async function refreshReview(action="") {
     reviewState = state;
     const selected = state.year===Number($("reviewYear").value);
     $("reviewStatus").textContent = state.year ?
-      state.year+"년 · "+(state.enabled ? "검토한 상세 내용이 이 서버의 결산에 포함됩니다." : state.status) : "";
+      state.year+"년 · "+(state.enabled ? "검토한 인기글을 고정했어요." : state.status) : "";
     start.disabled = !!state.busy;
     $("reviewYear").disabled = !!state.busy;
-    toggle.hidden = !selected || !state.ready || !state.version;
-    toggle.textContent = state.enabled ? "상세 표시 중단" : "검토한 상세 내용 표시 허용";
+    toggle.hidden = !selected || !state.ready || !state.version || !state.can_pin;
+    toggle.textContent = state.enabled ? "인기글 고정 해제" : "검토한 인기글 고정";
     download.hidden = !selected || !state.ready;
     toggle.disabled = download.disabled = false;
     if (state.busy) reviewTimer = setTimeout(()=>refreshReview(),8000);
@@ -503,7 +503,7 @@ $("reviewDownload").onclick = async()=>{
 };
 $("reviewToggle").onclick = ()=>{
   if (!reviewState?.version) return;
-  if (!reviewState.enabled && !confirm(reviewState.year+"년 검토본의 유행어, 외부 이모지, 인기글 발췌와 원문 링크를 이 서버의 결산에 표시할까요?")) return;
+  if (!reviewState.enabled && !confirm(reviewState.year+"년 결산에 검토한 인기글을 고정할까요? 해당 글을 표시할 수 없게 되면 통계만 보여줍니다.")) return;
   refreshReview((reviewState.enabled?"/disable":"/enable")+"?version="+encodeURIComponent(reviewState.version));
 };
 function section(id) {
